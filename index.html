@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSTY MOBILE | Reparación de Móviles en Zaragoza</title>
+    <meta name="description" content="Tienda de reparación de teléfonos móviles en Zaragoza. 5.0 estrellas. Reparamos pantallas, baterías y más. P.º de María Agustín, 88.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Blue 600
+                        secondary: '#1e40af', // Blue 800
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigate('view-home')">
+                    <!-- Logo / Name -->
+                    <svg class="w-8 h-8 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="font-bold text-2xl tracking-tight text-dark">ANSTY <span class="text-primary">MOBILE</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" onclick="navigate('view-home')" class="text-slate-600 hover:text-primary font-medium transition">Servicios</a>
+                    <a href="#contacto" onclick="navigate('view-home')" class="text-slate-600 hover:text-primary font-medium transition">Contacto</a>
+                    <a href="tel:685635685" class="bg-primary hover:bg-secondary text-white px-5 py-2 rounded-full font-medium transition shadow-lg shadow-blue-500/30 flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        685 63 56 85
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <a href="#servicios" onclick="navigate('view-home'); toggleMenu();" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 font-medium">Servicios</a>
+            <a href="#contacto" onclick="navigate('view-home'); toggleMenu();" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 font-medium">Contacto</a>
+            <a href="tel:685635685" class="block px-4 py-3 text-primary font-bold">Llamar: 685 63 56 85</a>
+        </div>
+    </nav>
+
+    <!-- VIEWS CONTAINER -->
+    <main class="flex-grow pt-20">
+
+        <!-- ================= MAIN HOME VIEW ================= -->
+        <div id="view-home" class="fade-in">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-dark text-white overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-dark to-transparent"></div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-start">
+                    <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-1.5 mb-6 border border-white/20">
+                        <div class="flex text-yellow-400">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span class="text-sm font-medium">5.0 (8 Reseñas en Google)</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 max-w-2xl leading-tight">
+                        Especialistas en la reparación de tu móvil.
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-xl">
+                        En ANSTY MOBILE solucionamos cualquier problema con tu dispositivo. Servicio rápido, profesional y en el corazón de Zaragoza.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contacto" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-full font-semibold text-lg transition shadow-lg shadow-blue-500/30 text-center">
+                            Visítanos hoy
+                        </a>
+                        <a href="tel:685635685" class="bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/30 px-8 py-3 rounded-full font-semibold text-lg transition text-center">
+                            Llamar al 685 63 56 85
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Info Bar -->
+            <div class="bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        <div class="flex flex-col items-center justify-center p-4">
+                            <svg class="w-8 h-8 text-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <h3 class="font-bold text-slate-800">Ubicación</h3>
+                            <p class="text-sm text-slate-600 mt-1">P.º de María Agustín, 88<br>Local 1 Drecha, Zaragoza</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center p-4">
+                            <svg class="w-8 h-8 text-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h3 class="font-bold text-slate-800">Horario</h3>
+                            <p class="text-sm text-slate-600 mt-1">Abierto ahora<br>Cierre a las 16:00 (Abre a las 17:00)</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center p-4">
+                            <svg class="w-8 h-8 text-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <h3 class="font-bold text-slate-800">Contacto</h3>
+                            <p class="text-sm text-slate-600 mt-1">685 63 56 85<br>Atención rápida y directa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <section id="servicios" class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Nuestros Servicios de Reparación</h2>
+                        <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Cualquier marca, cualquier modelo. Nuestro equipo técnico tiene la experiencia para devolverle la vida a tu teléfono.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Service 1 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-slate-100">
+                            <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Cambio de Pantalla</h3>
+                            <p class="text-slate-600">Reemplazo de pantallas rotas o táctiles defectuosos con repuestos de alta calidad en tiempo récord.</p>
+                        </div>
+                        <!-- Service 2 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-slate-100">
+                            <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Batería Nueva</h3>
+                            <p class="text-slate-600">Si tu batería dura poco o el móvil se apaga de repente, instalamos una batería nueva garantizada.</p>
+                        </div>
+                        <!-- Service 3 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-slate-100">
+                            <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Conectores de Carga</h3>
+                            <p class="text-slate-600">Reparamos conectores dañados para que tu dispositivo vuelva a cargar correctamente sin fallos.</p>
+                        </div>
+                        <!-- Service 4 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 border border-slate-100">
+                            <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Daños por Agua y Placa</h3>
+                            <p class="text-slate-600">Tratamiento de humedad, limpieza por ultrasonidos y micro-soldadura para averías complejas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location & Contact Section -->
+            <section id="contacto" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex flex-col lg:flex-row">
+                        <!-- Info Panel -->
+                        <div class="lg:w-1/3 p-10 lg:p-12 flex flex-col justify-center bg-dark text-white">
+                            <h2 class="text-3xl font-bold mb-6">Visítanos en Zaragoza</h2>
+                            <p class="text-slate-300 mb-8">Trae tu dispositivo y te daremos un presupuesto sin compromiso. Soluciones rápidas para que no te quedes incomunicado.</p>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 text-primary mt-1 mr-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <div>
+                                        <p class="font-bold">Dirección</p>
+                                        <p class="text-slate-300">P.º de María Agustín, 88<br>Local 1 Drecha, Casco Antiguo<br>50003 Zaragoza</p>
+                                        <p class="text-xs text-slate-400 mt-1">Plus Code: M455+92 Zaragoza</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 text-primary mt-1 mr-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                    <div>
+                                        <p class="font-bold">Teléfono</p>
+                                        <a href="tel:685635685" class="text-slate-300 hover:text-white transition">685 63 56 85</a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 text-primary mt-1 mr-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <div>
+                                        <p class="font-bold">Horario</p>
+                                        <p class="text-slate-300">Abierto · Cierre: 16:00<br>Próxima apertura: 17:00</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Map Panel -->
+                        <div class="lg:w-2/3 h-96 lg:h-auto min-h-[400px] relative">
+                            <!-- Generamos un iframe de mapa apuntando a la dirección -->
+                            <iframe 
+                                src="https://maps.google.com/maps?q=Paseo%20de%20Mar%C3%ADa%20Agust%C3%ADn%2C%2088%2C%2050003%20Zaragoza&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="absolute inset-0">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= AVISO LEGAL VIEW ================= -->
+        <div id="view-aviso-legal" class="hidden fade-in max-w-4xl mx-auto px-4 py-12 pb-24">
+            <h1 class="text-4xl font-bold mb-8 text-slate-900 border-b pb-4">Aviso Legal</h1>
+            <div class="prose prose-slate max-w-none text-slate-700 space-y-6">
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), a continuación se reflejan los siguientes datos:</p>
+                
+                <h3 class="text-xl font-semibold mt-8 mb-4">1. Datos Identificativos</h3>
+                <p>La empresa titular de dominio web es <strong>ANSTY MOBILE</strong>, con domicilio a estos efectos en P.º de María Agustín, 88, Local 1 Drecha, Casco Antiguo, 50003 Zaragoza. Número de teléfono de contacto: 685 63 56 85.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">2. Usuarios</h3>
+                <p>El acceso y/o uso de este portal de ANSTY MOBILE atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">3. Uso del Portal</h3>
+                <p>La web de ANSTY MOBILE proporciona el acceso a multitud de informaciones, servicios o datos en Internet pertenecientes a ANSTY MOBILE o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">4. Propiedad Intelectual e Industrial</h3>
+                <p>ANSTY MOBILE por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma. Todos los derechos reservados. Quedan expresamente prohibidas la reproducción, la distribución y la comunicación pública de la totalidad o parte de los contenidos de esta página web, con fines comerciales, en cualquier soporte y por cualquier medio técnico, sin la autorización de ANSTY MOBILE.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">5. Exclusión de Garantías y Responsabilidad</h3>
+                <p>ANSTY MOBILE no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+                
+                <div class="mt-8">
+                    <button onclick="navigate('view-home')" class="text-primary font-medium hover:underline flex items-center">
+                        &larr; Volver al inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= POLÍTICA DE PRIVACIDAD VIEW ================= -->
+        <div id="view-privacidad" class="hidden fade-in max-w-4xl mx-auto px-4 py-12 pb-24">
+            <h1 class="text-4xl font-bold mb-8 text-slate-900 border-b pb-4">Política de Privacidad</h1>
+            <div class="prose prose-slate max-w-none text-slate-700 space-y-6">
+                <p>La presente Política de Privacidad establece los términos en que ANSTY MOBILE usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su sitio web y solicitar nuestros servicios de reparación.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">1. Información que es recogida</h3>
+                <p>Nuestro sitio web no recoge información personal de forma automática a menos que el usuario la proporcione voluntariamente contactando vía telefónica o de forma presencial. Al dejarnos su dispositivo para reparación, podremos solicitar: Nombre, información de contacto como dirección de correo electrónica y número de teléfono, así como contraseñas o patrones de desbloqueo EXCLUSIVAMENTE para las pruebas de testeo del terminal.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">2. Uso de la información recogida</h3>
+                <p>ANSTY MOBILE emplea la información con el fin de proporcionar el mejor servicio posible, particularmente para mantener un registro de clientes, de órdenes de reparación, y facturación. Es posible que sean enviados correos electrónicos o SMS periódicamente para informar sobre el estado de su reparación.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">3. Confidencialidad de Datos del Dispositivo</h3>
+                <p>Garantizamos la absoluta confidencialidad de los datos personales (fotos, contactos, mensajes, apps) almacenados en los dispositivos que se dejan en reparación. Nuestro equipo técnico solo accederá a las funciones básicas necesarias para comprobar el correcto funcionamiento del hardware reparado. No realizamos copias de seguridad de datos de clientes sin su consentimiento expreso.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">4. Derechos del Usuario (ARCO)</h3>
+                <p>En cualquier momento usted puede restringir la recopilación o el uso de la información personal que es proporcionada. Usted tiene derecho a acceder, rectificar o eliminar sus datos personales de nuestros ficheros contactando al teléfono 685 63 56 85 o visitando nuestra tienda en P.º de María Agustín, 88, Local 1 Drecha, Zaragoza.</p>
+
+                <p>ANSTY MOBILE no venderá, cederá ni distribuirá la información personal que es recopilada sin su consentimiento, salvo que sea requerido por un juez con un orden judicial.</p>
+
+                <div class="mt-8">
+                    <button onclick="navigate('view-home')" class="text-primary font-medium hover:underline flex items-center">
+                        &larr; Volver al inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= POLÍTICA DE COOKIES VIEW ================= -->
+        <div id="view-cookies" class="hidden fade-in max-w-4xl mx-auto px-4 py-12 pb-24">
+            <h1 class="text-4xl font-bold mb-8 text-slate-900 border-b pb-4">Política de Cookies</h1>
+            <div class="prose prose-slate max-w-none text-slate-700 space-y-6">
+                <p>Una cookie se refiere a un fichero que es enviado con la finalidad de solicitar permiso para almacenarse en su ordenador, al aceptar dicho fichero se crea y la cookie sirve entonces para tener información respecto al tráfico web, y también facilita las futuras visitas a una web recurrente.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">Uso de Cookies en este sitio</h3>
+                <p>Nuestro sitio web emplea las cookies para poder identificar las páginas que son visitadas y su frecuencia. Esta información es empleada únicamente para análisis estadístico y después la información se elimina de forma permanente. Usted puede eliminar las cookies en cualquier momento desde su ordenador.</p>
+                
+                <p>Actualmente en ANSTY MOBILE empleamos únicamente cookies técnicas necesarias para el funcionamiento básico del sitio y, si aplica, cookies de terceros proporcionadas por servicios embebidos como Google Maps, que se rigen por las políticas de privacidad de Google.</p>
+
+                <h3 class="text-xl font-semibold mt-8 mb-4">Control de Cookies</h3>
+                <p>Usted puede aceptar o negar el uso de cookies. Sin embargo, la mayoría de navegadores aceptan cookies automáticamente pues sirve para tener un mejor servicio web. También usted puede cambiar la configuración de su ordenador para declinar las cookies. Si se declinan es posible que no pueda utilizar algunos de nuestros servicios.</p>
+
+                <p>Puede configurar su navegador para gestionar o rechazar las cookies:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Google Chrome:</strong> Configuración > Privacidad y seguridad > Cookies y otros datos de sitios.</li>
+                    <li><strong>Mozilla Firefox:</strong> Opciones > Privacidad & Seguridad > Cookies y datos del sitio.</li>
+                    <li><strong>Safari:</strong> Preferencias > Privacidad.</li>
+                </ul>
+
+                <div class="mt-8">
+                    <button onclick="navigate('view-home')" class="text-primary font-medium hover:underline flex items-center">
+                        &larr; Volver al inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-slate-400 py-12 mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-slate-800 pb-8">
+                <div>
+                    <span class="font-bold text-xl tracking-tight text-white mb-4 block">ANSTY <span class="text-primary">MOBILE</span></span>
+                    <p class="text-sm">Tu tienda de confianza para la reparación de teléfonos móviles en Zaragoza. Especialistas en todas las marcas y modelos.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#servicios" onclick="navigate('view-home')" class="hover:text-white transition">Nuestros Servicios</a></li>
+                        <li><a href="#contacto" onclick="navigate('view-home')" class="hover:text-white transition">Ubicación y Contacto</a></li>
+                        <li><a href="tel:685635685" class="hover:text-white transition">Llamar: 685 63 56 85</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigate('view-aviso-legal')" class="hover:text-white transition">Aviso Legal</button></li>
+                        <li><button onclick="navigate('view-privacidad')" class="hover:text-white transition">Política de Privacidad</button></li>
+                        <li><button onclick="navigate('view-cookies')" class="hover:text-white transition">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; <span id="year"></span> ANSTY MOBILE. Todos los derechos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <div class="flex items-center text-yellow-500">
+                        <span class="mr-2 text-white">Valoración: 5.0</span>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <span class="ml-1 text-slate-400">(8) en Google</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 w-full bg-white border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 z-50 transform translate-y-full transition-transform duration-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 flex-1">
+                Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias mediante el análisis de sus hábitos de navegación. Si continúa navegando, consideramos que acepta su uso. 
+                <button onclick="navigate('view-cookies')" class="text-primary hover:underline">Más información</button>.
+            </p>
+            <div class="flex gap-2 shrink-0">
+                <button onclick="acceptCookies()" class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-md font-medium text-sm transition">
+                    Aceptar todas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', toggleMenu);
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        // View Navigation (SPA logic)
+        function navigate(viewId) {
+            // Views array
+            const views = ['view-home', 'view-aviso-legal', 'view-privacidad', 'view-cookies'];
+            
+            // Hide all
+            views.forEach(v => {
+                document.getElementById(v).classList.add('hidden');
+            });
+            
+            // Show target
+            const targetView = document.getElementById(viewId);
+            targetView.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Cookie Banner Logic
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if cookies accepted
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    const banner = document.getElementById('cookie-banner');
+                    banner.classList.remove('translate-y-full');
+                }, 1000); // Show after 1 second
+            }
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('translate-y-full');
+        }
+    </script>
+</body>
+</html>
